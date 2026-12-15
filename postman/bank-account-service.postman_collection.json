@@ -1,0 +1,303 @@
+{
+  "info": {
+    "_postman_id": "b1a2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "Bank Account Service - Mehdi Hyndi",
+    "description": "Postman collection to test all CRUD endpoints of bank-account-service (Prepared for Mehdi Hyndi).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "accountId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Bank Accounts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is a non-empty JSON array', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.be.an('array');",
+              "    pm.expect(data.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts"]
+        }
+      }
+    },
+    {
+      "name": "2. POST Create Bank Account (Auto UUID)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Auto-generated UUID id is returned', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.be.a('string').and.not.empty;",
+              "    pm.collectionVariables.set('accountId', data.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"balance\": 25000.0,\n  \"currency\": \"MAD\",\n  \"type\": \"CURRENT_ACCOUNT\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts"]
+        }
+      }
+    },
+    {
+      "name": "3. POST Create Bank Account (Custom ID - Mehdi Hyndi)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Custom ID mehdi-hyndi-acc-001 is preserved', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql('mehdi-hyndi-acc-001');",
+              "    pm.expect(data.balance).to.eql(50000.0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"mehdi-hyndi-acc-001\",\n  \"balance\": 50000.0,\n  \"currency\": \"MAD\",\n  \"type\": \"SAVING_ACCOUNT\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts"]
+        }
+      }
+    },
+    {
+      "name": "4. GET Bank Account by Auto UUID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returned account matches saved accountId', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql(pm.collectionVariables.get('accountId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/{{accountId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "{{accountId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. GET Bank Account by Custom ID (Mehdi Hyndi)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Returned account is mehdi-hyndi-acc-001', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql('mehdi-hyndi-acc-001');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/mehdi-hyndi-acc-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "mehdi-hyndi-acc-001"]
+        }
+      }
+    },
+    {
+      "name": "6. PUT Update Bank Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Account fields are updated', function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.balance).to.eql(99000.0);",
+              "    pm.expect(data.currency).to.eql('EUR');",
+              "    pm.expect(data.type).to.eql('SAVING_ACCOUNT');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"balance\": 99000.0,\n  \"currency\": \"EUR\",\n  \"type\": \"SAVING_ACCOUNT\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/{{accountId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "{{accountId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. DELETE Bank Account (Auto UUID)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/{{accountId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "{{accountId}}"]
+        }
+      }
+    },
+    {
+      "name": "8. DELETE Bank Account (Custom ID - Mehdi Hyndi)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/mehdi-hyndi-acc-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "mehdi-hyndi-acc-001"]
+        }
+      }
+    },
+    {
+      "name": "9. GET Non-Existent Bank Account (Error Case)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 500 for missing account', function () {",
+              "    pm.response.to.have.status(500);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bankAccounts/unknown-id-mehdi-hyndi",
+          "host": ["{{baseUrl}}"],
+          "path": ["bankAccounts", "unknown-id-mehdi-hyndi"]
+        }
+      }
+    }
+  ]
+}
