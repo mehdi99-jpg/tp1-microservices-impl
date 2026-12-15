@@ -2,6 +2,7 @@ package org.sid.bankaccountservice.web;
 
 import org.sid.bankaccountservice.entities.BankAccount;
 import org.sid.bankaccountservice.repositories.BankAccountRepository;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,5 +46,10 @@ public class AccountRestController {
         if (bankAccount.getType() != null) existing.setType(bankAccount.getType());
         if (bankAccount.getCurrency() != null) existing.setCurrency(bankAccount.getCurrency());
         return bankAccountRepository.save(existing);
+    }
+
+    @DeleteMapping("/bankAccounts/{id}")
+    public void deleteAccount(@PathVariable String id) {
+        bankAccountRepository.deleteById(id);
     }
 }
