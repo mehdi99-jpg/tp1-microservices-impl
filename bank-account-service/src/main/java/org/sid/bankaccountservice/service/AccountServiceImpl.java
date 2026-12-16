@@ -3,6 +3,7 @@ package org.sid.bankaccountservice.service;
 import org.sid.bankaccountservice.dto.BankAccountRequestDTO;
 import org.sid.bankaccountservice.dto.BankAccountResponseDTO;
 import org.sid.bankaccountservice.entities.BankAccount;
+import org.sid.bankaccountservice.mappers.AccountMapper;
 import org.sid.bankaccountservice.repositories.BankAccountRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,9 +15,11 @@ import java.util.UUID;
 @Transactional
 public class AccountServiceImpl implements AccountService {
     private BankAccountRepository bankAccountRepository;
+    private AccountMapper accountMapper;
 
-    public AccountServiceImpl(BankAccountRepository bankAccountRepository) {
+    public AccountServiceImpl(BankAccountRepository bankAccountRepository, AccountMapper accountMapper) {
         this.bankAccountRepository = bankAccountRepository;
+        this.accountMapper = accountMapper;
     }
 
     @Override
@@ -29,13 +32,7 @@ public class AccountServiceImpl implements AccountService {
                 .currency(bankAccountDTO.getCurrency())
                 .build();
         BankAccount savedBankAccount = bankAccountRepository.save(bankAccount);
-        BankAccountResponseDTO bankAccountResponseDTO = BankAccountResponseDTO.builder()
-                .id(savedBankAccount.getId())
-                .type(savedBankAccount.getType())
-                .createdAt(savedBankAccount.getCreatedAt())
-                .currency(savedBankAccount.getCurrency())
-                .balance(savedBankAccount.getBalance())
-                .build();
+        BankAccountResponseDTO bankAccountResponseDTO = accountMapper.fromBankAccount(savedBankAccount);
         return bankAccountResponseDTO;
     }
 }
