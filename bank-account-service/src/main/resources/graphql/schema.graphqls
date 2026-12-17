@@ -1,0 +1,11 @@
+type Query {
+    accountsList : [BankAccount]
+}
+
+type BankAccount {
+    id : String,
+    createdAt : String,
+    balance : Float,
+    currency : String,
+    type : String
+}
