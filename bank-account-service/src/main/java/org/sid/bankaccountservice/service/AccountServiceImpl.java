@@ -35,4 +35,16 @@ public class AccountServiceImpl implements AccountService {
         BankAccountResponseDTO bankAccountResponseDTO = accountMapper.fromBankAccount(savedBankAccount);
         return bankAccountResponseDTO;
     }
+
+    @Override
+    public BankAccountResponseDTO updateAccount(String id, BankAccountRequestDTO bankAccountDTO) {
+        BankAccount existing = bankAccountRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException(String.format("Account %s not found", id)));
+        if (bankAccountDTO.getBalance() != null) existing.setBalance(bankAccountDTO.getBalance());
+        if (bankAccountDTO.getType() != null) existing.setType(bankAccountDTO.getType());
+        if (bankAccountDTO.getCurrency() != null) existing.setCurrency(bankAccountDTO.getCurrency());
+        BankAccount savedBankAccount = bankAccountRepository.save(existing);
+        BankAccountResponseDTO bankAccountResponseDTO = accountMapper.fromBankAccount(savedBankAccount);
+        return bankAccountResponseDTO;
+    }
 }
