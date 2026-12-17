@@ -3,7 +3,9 @@ package org.sid.bankaccountservice.web;
 import org.sid.bankaccountservice.dto.BankAccountRequestDTO;
 import org.sid.bankaccountservice.dto.BankAccountResponseDTO;
 import org.sid.bankaccountservice.entities.BankAccount;
+import org.sid.bankaccountservice.entities.Customer;
 import org.sid.bankaccountservice.repositories.BankAccountRepository;
+import org.sid.bankaccountservice.repositories.CustomerRepository;
 import org.sid.bankaccountservice.service.AccountService;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
@@ -16,10 +18,14 @@ import java.util.List;
 public class BankAccountGraphQLController {
     private BankAccountRepository bankAccountRepository;
     private AccountService accountService;
+    private CustomerRepository customerRepository;
 
-    public BankAccountGraphQLController(BankAccountRepository bankAccountRepository, AccountService accountService) {
+    public BankAccountGraphQLController(BankAccountRepository bankAccountRepository,
+                                        AccountService accountService,
+                                        CustomerRepository customerRepository) {
         this.bankAccountRepository = bankAccountRepository;
         this.accountService = accountService;
+        this.customerRepository = customerRepository;
     }
 
     @QueryMapping
@@ -31,6 +37,11 @@ public class BankAccountGraphQLController {
     public BankAccount bankAccountById(@Argument String id) {
         return bankAccountRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(String.format("Account %s not found", id)));
+    }
+
+    @QueryMapping
+    public List<Customer> customers() {
+        return customerRepository.findAll();
     }
 
     @MutationMapping

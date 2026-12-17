@@ -1,6 +1,7 @@
 type Query {
     accountsList : [BankAccount],
-    bankAccountById(id : String) : BankAccount
+    bankAccountById(id : String) : BankAccount,
+    customers : [Customer]
 }
 
 type Mutation {
@@ -9,12 +10,19 @@ type Mutation {
     deleteAccount(id : String) : Boolean
 }
 
+type Customer {
+    id : ID,
+    name : String,
+    bankAccounts : [BankAccount]
+}
+
 type BankAccount {
     id : String,
     createdAt : String,
     balance : Float,
     currency : String,
-    type : String
+    type : String,
+    customer : Customer
 }
 
 input BankAccountDTO {
